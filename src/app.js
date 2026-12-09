@@ -1,9 +1,13 @@
 const express = require("express");
 const cors = require("cors");
 
+const authRoutes = require("./modules/users/routes/auth.routes");
+const errorHandler = require("./middlewares/error.middleware");
+const companyRoutes = require("./modules/companies/routes/company.routes");
+
+
 const app = express();
 
-// Middlewares
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -15,5 +19,13 @@ app.get("/api/health", (req, res) => {
     message: "CRM Backend API is running",
   });
 });
+
+// User routes
+app.use("/api/users", authRoutes);
+// Company routes
+app.use("/api/companies", companyRoutes);
+
+// Centralized error handler (must be last)
+app.use(errorHandler);
 
 module.exports = app;
