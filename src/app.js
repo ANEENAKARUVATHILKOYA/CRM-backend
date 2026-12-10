@@ -1,10 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 
-const authRoutes = require("./modules/users/routes/auth.routes");
+const routes = require("./routes/index");
 const errorHandler = require("./middlewares/error.middleware");
-const companyRoutes = require("./modules/companies/routes/company.routes");
-
 
 const app = express();
 
@@ -20,12 +18,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// User routes
-app.use("/api/users", authRoutes);
-// Company routes
-app.use("/api/companies", companyRoutes);
 
-// Centralized error handler (must be last)
+app.use("/api", routes);
 app.use(errorHandler);
 
 module.exports = app;
