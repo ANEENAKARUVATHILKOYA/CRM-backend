@@ -5,6 +5,7 @@ const authRoutes = require("../modules/users/routes/auth.routes");
 const companyRoutes = require("../modules/companies/routes/company.routes");
 const leadRoutes = require("../modules/leads/routes/lead.routes");
 const dealRoutes = require("../modules/deals/routes/deal.routes");
+const ticketRoutes = require("../modules/tickets/routes/ticket.routes");
 
 
 // User routes
@@ -17,7 +18,10 @@ router.use("/companies", companyRoutes);
 router.use("/leads", leadRoutes);
 
 //deal router
-router.use("/deals", dealRoutes)
+router.use("/deals", dealRoutes);
+
+//ticket router
+router.use("/tickets", ticketRoutes);
 
 
 
