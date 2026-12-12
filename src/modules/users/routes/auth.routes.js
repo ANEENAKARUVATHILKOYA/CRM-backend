@@ -6,7 +6,10 @@ const { register, login, refreshToken, getProfile, logout  } = require("../contr
 const registerValidator = require("../validators/register.validator");
 const loginValidator = require("../validators/login.validator");
 const refreshTokenValidator = require("../validators/refreshToken.validator");
-const authenticateUser = require("../../../middlewares/auth.middleware");
+const {
+  authenticateUser,
+  authorizeRoles,
+} = require("../../../middlewares/auth.middleware");
 
 // POST /api/users/register
 router.post("/register", registerValidator, register);

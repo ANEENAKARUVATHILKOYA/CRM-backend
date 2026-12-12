@@ -6,21 +6,24 @@ const { createTicket, getAllTickets, getTicketById, updateTicket, deleteTicket,}
 const {createTicketValidator, updateTicketValidator} = require("../validators/ticket.validator");
 
 const validate = require("../../../middlewares/validate.middleware");
-const authenticate = require("../../../middlewares/auth.middleware");
+const {
+  authenticateUser,
+  authorizeRoles,
+} = require("../../../middlewares/auth.middleware");
 
 // Create ticket
-router.post("/", authenticate, createTicketValidator, validate, createTicket);
+router.post("/", authenticateUser, createTicketValidator, validate, createTicket);
 
 // Get all tickets
-router.get("/", authenticate, getAllTickets);
+router.get("/",authenticateUser, getAllTickets);
 
 // Get ticket by ID
-router.get("/:id", authenticate, getTicketById);
+router.get("/:id", authenticateUser, getTicketById);
 
 // Update ticket
-router.put("/:id", authenticate, updateTicketValidator, validate, updateTicket);
+router.put("/:id", authenticateUser, updateTicketValidator, validate, updateTicket);
 
 // Delete ticket
-router.delete("/:id", authenticate, deleteTicket);
+router.delete("/:id", authenticateUser, deleteTicket);
 
 module.exports = router;

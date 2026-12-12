@@ -6,21 +6,24 @@ const { create, getAll, getById, update, remove,} = require("../controllers/deal
 const { createDealValidator, updateDealValidator } = require("../validators/deal.validator");
 
 const validate = require("../../../middlewares/validate.middleware");
-const authenticate = require("../../../middlewares/auth.middleware");
+const {
+  authenticateUser,
+  authorizeRoles,
+} = require("../../../middlewares/auth.middleware");
 
 // Create deal
-router.post("/", authenticate, createDealValidator, validate, create);
+router.post("/", authenticateUser, createDealValidator, validate, create);
 
 // Get all deals
-router.get("/", authenticate, getAll);
+router.get("/",authenticateUser, getAll);
 
 // Get deal by ID
-router.get("/:id", authenticate, getById);
+router.get("/:id",authenticateUser, getById);
 
 // Update deal
-router.put("/:id", authenticate, updateDealValidator, validate, update);
+router.put("/:id", authenticateUser, updateDealValidator, validate, update);
 
 // Delete deal
-router.delete("/:id", authenticate, remove);
+router.delete("/:id", authenticateUser, remove);
 
 module.exports = router;

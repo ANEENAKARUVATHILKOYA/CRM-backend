@@ -26,13 +26,17 @@ const validateDealRelations = async (leadId, ownerId) => {
   return { lead, owner };
 };
 
+
 const createDeal = async (dealData) => {
   await validateDealRelations(
     dealData.associated_lead_id,
     dealData.deal_owner_id
   );
 
-  const deal = await createRecord(Deal, dealData);
+  const deal = await createRecord(Deal, {
+    ...dealData,
+    closed_at: dealData.deal_stage === "won" ? new Date() : null,
+  });
 
   return getRecordById(Deal, deal.id, {
     include: [
@@ -48,6 +52,7 @@ const createDeal = async (dealData) => {
     ],
   });
 };
+
 
 const getAllDeals = async (options = {}) => {
   const {
@@ -113,7 +118,6 @@ const getDealById = async (dealId) => {
 };
 
 
-
 const updateDeal = async (dealId, updateData) => {
   const existingDeal = await getRecordById(Deal, dealId);
 
@@ -140,6 +144,18 @@ const updateDeal = async (dealId, updateData) => {
     filteredData.deal_owner_id || existingDeal.deal_owner_id;
 
   await validateDealRelations(leadId, ownerId);
+
+  const nextStage = filteredData.deal_stage || existingDeal.deal_stage;
+
+  // Record the actual closing time when a deal becomes Won
+  if (nextStage === "won" && existingDeal.deal_stage !== "won") {
+    filteredData.closed_at = new Date();
+  }
+
+  // Clear the closing time if a Won deal is reopened
+  if (nextStage !== "won" && existingDeal.deal_stage === "won") {
+    filteredData.closed_at = null;
+  }
 
   await updateRecord(Deal, dealId, filteredData);
 

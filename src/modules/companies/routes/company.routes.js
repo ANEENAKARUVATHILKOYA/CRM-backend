@@ -6,9 +6,10 @@ const { create, getAll, getById, update,remove } = require("../controllers/compa
 const { createCompanyValidator,  updateCompanyValidator, } = require("../validators/company.validator");
 
 const validate = require("../../../middlewares/validate.middleware");
-const authenticateUser = require("../../../middlewares/auth.middleware");
-
-// Create company
+const {
+  authenticateUser,
+  authorizeRoles,
+} = require("../../../middlewares/auth.middleware");
 router.post("/", authenticateUser, createCompanyValidator, validate, create);
 
 // Get all companies
